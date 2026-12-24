@@ -65,8 +65,9 @@ views:
 ## Hints
 * To use mdi icon follow example: `<ha-icon icon="mdi:weather-sunny"></ha-icon>`.
 * If content does not contain any template use flag `do_not_parse: true` to increase performance.
-* If content does not contain entity id (e.g. because of loop) you have to provide it manually in `entities` to enable refresh of the card when it will be updated.
-* If you want to enable refreshing for every change in HA use flag `always_update: true`. **WARNING:** this may cause heavy load of browser/HA. Best to use with flag `do_not_parse: true`.
+* The card keeps a single template subscription: Home Assistant tracks the entities used by the template (also inside loops) and sends a new result whenever the output changes. You do not have to list these entities.
+* Home Assistant limits how often some templates are rendered again: at most once a minute for a template that iterates over all states (e.g. `states | selectattr(...)`), at most once a second for a template that iterates over one domain (e.g. `states.sensor`). To refresh such a card when given entities change, list them in `entities`: the card then asks for a new render when one of them changes (at most once a second, the last change is never skipped).
+* If you want to enable refreshing for every change in HA use flag `always_update: true` (a template is then rendered again at most once a second). **WARNING:** this may cause heavy load of browser/HA. Best to use with flag `do_not_parse: true`.
 * To check if your content is correct without changing configuration use *Developer tools*.
 * To use this card as an element of picture-elements card use `picture_elements_mode` parameter.
 
